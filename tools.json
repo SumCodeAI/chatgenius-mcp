@@ -1768,7 +1768,7 @@
                   "properties": {
                     "id": {
                       "type": "string",
-                      "description": "String id; \"1\" is the trigger."
+                      "description": "String id; use \"1\" for the trigger (any id is accepted)."
                     },
                     "type": {
                       "type": "string",
@@ -1977,7 +1977,7 @@
                   "properties": {
                     "id": {
                       "type": "string",
-                      "description": "String id; \"1\" is the trigger."
+                      "description": "String id; use \"1\" for the trigger (any id is accepted)."
                     },
                     "type": {
                       "type": "string",
@@ -2201,7 +2201,7 @@
                   "properties": {
                     "id": {
                       "type": "string",
-                      "description": "String id; \"1\" is the trigger."
+                      "description": "String id; use \"1\" for the trigger (any id is accepted)."
                     },
                     "type": {
                       "type": "string",
@@ -2471,7 +2471,7 @@
     },
     {
       "name": "get_flow_analytics",
-      "description": "Get flow analytics. The builder's Analytics panel for one flow: runs, completions, completion rate and median time for the window, the same numbers for the preceding window (comparison), lifetime totals, outcomes (emails and phones collected, leads marked, bookings, link clicks, handoffs), per-node reach, continue, response and loss rates, and per-port branch splits. Analytics are per published version: version defaults to the current one; versions lists the others. Only sessions with tracking are counted; other_version_runs_excluded says how many ran under another version in the window.",
+      "description": "Get flow analytics. The builder's Analytics panel for one flow: runs, replied, completions, completion rate and median time for the window, the same numbers for the preceding window (comparison), lifetime totals, outcomes (emails and phones collected, leads marked, bookings, link clicks, handoffs), per-node reach, continue, response and loss rates, and per-port branch splits. Analytics are per published version: version defaults to the current one; versions lists the others. Only sessions with tracking are counted; other_version_runs_excluded says how many ran under another version in the window.",
       "method": "GET",
       "path": "/flows/{id}/analytics",
       "scope": "read",
@@ -2987,7 +2987,8 @@
           "keywords": {
             "type": "array",
             "items": {
-              "type": "string"
+              "type": "string",
+              "maxLength": 100
             },
             "minItems": 1,
             "description": "Any one of these matches."
@@ -3005,7 +3006,8 @@
           "exclude_keywords": {
             "type": "array",
             "items": {
-              "type": "string"
+              "type": "string",
+              "maxLength": 100
             },
             "description": "If any of these appear the trigger does not fire."
           },
@@ -3022,7 +3024,8 @@
           "public_replies": {
             "type": "array",
             "items": {
-              "type": "string"
+              "type": "string",
+              "maxLength": 2000
             },
             "maxItems": 5,
             "description": "Up to five variations, one is picked per fire. {name} is the commenter. Required when the mode includes a public reply."
@@ -3030,7 +3033,8 @@
           "dm_templates": {
             "type": "array",
             "items": {
-              "type": "string"
+              "type": "string",
+              "maxLength": 1000
             },
             "maxItems": 5,
             "description": "Up to five DM variations. Required when the mode includes a DM unless dm_use_ai is true."
@@ -3044,6 +3048,7 @@
               "string",
               "null"
             ],
+            "maxLength": 2000,
             "description": "What the AI-written DM should achieve."
           },
           "dm_image_url": {
@@ -3091,6 +3096,15 @@
                   "type": "string",
                   "format": "uri",
                   "description": "url buttons: where the button opens. Required for url."
+                },
+                "followers_only": {
+                  "type": "boolean",
+                  "description": "text buttons, Instagram only: send the response only to people who follow the account; everyone else gets gate_text and an \"I followed\" button. Refused on a facebook trigger. Send it again on every update that sends buttons, or it is turned off."
+                },
+                "gate_text": {
+                  "type": "string",
+                  "maxLength": 900,
+                  "description": "With followers_only: what a non-follower gets instead. Empty uses the default."
                 }
               },
               "required": [
@@ -3121,7 +3135,7 @@
     },
     {
       "name": "update_comment_trigger",
-      "description": "Update a comment trigger. Send only what should change; the rest is kept and the whole trigger is re-validated. active: true activates (refused with plan_limit_reached at the live cap, or flow_conflict if the linked flows are not ready); active: false pauses and pauses the linked flows. Changing button titles or types on a trigger with linked flows pauses those flows and the trigger for branch review; the response carries flow_impact. Edits a trigger that may be live. The whole trigger is re-validated, so a draft needs its DM text and a button before any edit saves. It never switches a trigger on unless you send active: true; confirm with the user before you do.",
+      "description": "Update a comment trigger. Send only what should change; the rest is kept and the whole trigger is re-validated. active: true activates (refused with plan_limit_reached at the live cap, flow_conflict if the linked flows are not ready, or 422 missing_content if the DM or public reply its mode promises is missing); active: false pauses and pauses the linked flows. Changing button titles or types on a trigger with linked flows pauses those flows and the trigger for branch review; the response carries flow_impact. Edits a trigger that may be live. The whole trigger is re-validated, so a draft needs its DM text and a button before any edit saves. It never switches a trigger on unless you send active: true; confirm with the user before you do.",
       "method": "PATCH",
       "path": "/comment-triggers/{id}",
       "scope": "write",
@@ -3202,7 +3216,8 @@
           "keywords": {
             "type": "array",
             "items": {
-              "type": "string"
+              "type": "string",
+              "maxLength": 100
             },
             "minItems": 1,
             "description": "Any one of these matches."
@@ -3220,7 +3235,8 @@
           "exclude_keywords": {
             "type": "array",
             "items": {
-              "type": "string"
+              "type": "string",
+              "maxLength": 100
             },
             "description": "If any of these appear the trigger does not fire."
           },
@@ -3237,7 +3253,8 @@
           "public_replies": {
             "type": "array",
             "items": {
-              "type": "string"
+              "type": "string",
+              "maxLength": 2000
             },
             "maxItems": 5,
             "description": "Up to five variations, one is picked per fire. {name} is the commenter. Required when the mode includes a public reply."
@@ -3245,7 +3262,8 @@
           "dm_templates": {
             "type": "array",
             "items": {
-              "type": "string"
+              "type": "string",
+              "maxLength": 1000
             },
             "maxItems": 5,
             "description": "Up to five DM variations. Required when the mode includes a DM unless dm_use_ai is true."
@@ -3259,6 +3277,7 @@
               "string",
               "null"
             ],
+            "maxLength": 2000,
             "description": "What the AI-written DM should achieve."
           },
           "dm_image_url": {
@@ -3306,6 +3325,15 @@
                   "type": "string",
                   "format": "uri",
                   "description": "url buttons: where the button opens. Required for url."
+                },
+                "followers_only": {
+                  "type": "boolean",
+                  "description": "text buttons, Instagram only: send the response only to people who follow the account; everyone else gets gate_text and an \"I followed\" button. Refused on a facebook trigger. Send it again on every update that sends buttons, or it is turned off."
+                },
+                "gate_text": {
+                  "type": "string",
+                  "maxLength": 900,
+                  "description": "With followers_only: what a non-follower gets instead. Empty uses the default."
                 }
               },
               "required": [
@@ -3922,7 +3950,8 @@
               "keywords": {
                 "type": "array",
                 "items": {
-                  "type": "string"
+                  "type": "string",
+                  "maxLength": 100
                 },
                 "minItems": 1,
                 "description": "Required unless existing_trigger_id is set."
@@ -3948,14 +3977,16 @@
               "public_replies": {
                 "type": "array",
                 "items": {
-                  "type": "string"
+                  "type": "string",
+                  "maxLength": 2000
                 },
                 "maxItems": 5
               },
               "dm_templates": {
                 "type": "array",
                 "items": {
-                  "type": "string"
+                  "type": "string",
+                  "maxLength": 1000
                 },
                 "maxItems": 5,
                 "description": "Required for a DM mode unless dm_use_ai is true."
@@ -4006,7 +4037,8 @@
               "exclude_keywords": {
                 "type": "array",
                 "items": {
-                  "type": "string"
+                  "type": "string",
+                  "maxLength": 100
                 },
                 "description": "If any of these appear the reply does not fire."
               },
@@ -4019,6 +4051,7 @@
                   "string",
                   "null"
                 ],
+                "maxLength": 2000,
                 "description": "What the AI-written DM should achieve."
               },
               "hide_comment_after_dm": {
@@ -4194,7 +4227,8 @@
               "keywords": {
                 "type": "array",
                 "items": {
-                  "type": "string"
+                  "type": "string",
+                  "maxLength": 100
                 },
                 "minItems": 1,
                 "description": "Required unless existing_trigger_id is set."
@@ -4220,14 +4254,16 @@
               "public_replies": {
                 "type": "array",
                 "items": {
-                  "type": "string"
+                  "type": "string",
+                  "maxLength": 2000
                 },
                 "maxItems": 5
               },
               "dm_templates": {
                 "type": "array",
                 "items": {
-                  "type": "string"
+                  "type": "string",
+                  "maxLength": 1000
                 },
                 "maxItems": 5,
                 "description": "Required for a DM mode unless dm_use_ai is true."
@@ -4278,7 +4314,8 @@
               "exclude_keywords": {
                 "type": "array",
                 "items": {
-                  "type": "string"
+                  "type": "string",
+                  "maxLength": 100
                 },
                 "description": "If any of these appear the reply does not fire."
               },
@@ -4291,6 +4328,7 @@
                   "string",
                   "null"
                 ],
+                "maxLength": 2000,
                 "description": "What the AI-written DM should achieve."
               },
               "hide_comment_after_dm": {
