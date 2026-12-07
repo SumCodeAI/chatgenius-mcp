@@ -3860,7 +3860,7 @@
     },
     {
       "name": "create_post",
-      "description": "Create a post. Creates a draft, or a scheduled post when scheduled_at is set (ISO-8601 with offset; a bare local time is read in the account timezone). Upload media afterwards with POST /posts/{id}/media, then publish or schedule. Rules: TikTok-only posts cannot be a carousel or story and carry no first comment or comment auto-reply; scheduling needs a caption (stories excepted) and a future time; the plan's monthly cap counts scheduled and published posts, a plain draft never holds a slot; a comment auto-reply on a scheduled post needs a free live comment-trigger slot (403 plan_limit_reached). tiktok.privacy_level must be one of the creator's options from GET /posts/capabilities.",
+      "description": "Create a post. Creates a draft, or a scheduled post when scheduled_at is set (ISO-8601 with offset; a bare local time is read in the account timezone). Instagram and TikTok cannot publish without media: pass media_urls (https links to image or video files, downloaded and attached in order; if one fails nothing is created), or upload files afterwards with POST /posts/{id}/media. Rules: TikTok-only posts cannot be a carousel or story and carry no first comment or comment auto-reply; scheduling needs a caption (stories excepted) and a future time; the plan's monthly cap counts scheduled and published posts, a plain draft never holds a slot; a comment auto-reply on a scheduled post needs a free live comment-trigger slot (403 plan_limit_reached). tiktok.privacy_level must be one of the creator's options from GET /posts/capabilities.",
       "method": "POST",
       "path": "/posts",
       "scope": "write",
@@ -3880,7 +3880,8 @@
           "collaborators",
           "comment_auto_reply",
           "cover_offset_ms",
-          "tiktok"
+          "tiktok",
+          "media_urls"
         ]
       },
       "inputSchema": {
@@ -4125,6 +4126,15 @@
               }
             },
             "description": "TikTok settings. Ignored unless TikTok is a target."
+          },
+          "media_urls": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uri"
+            },
+            "maxItems": 10,
+            "description": "https links to image or video files (a direct file, not a share or web page). The server downloads each and attaches it after any existing media, with the same type, size and storage rules as an upload. Files shared in a chat are not links: those are added in Content Studio."
           }
         },
         "additionalProperties": false
@@ -4132,7 +4142,7 @@
     },
     {
       "name": "update_post",
-      "description": "Update a post. Edit a draft, scheduled or failed post (409 not_editable otherwise). Send only what changes; tiktok merges field by field; other arrays and objects replace. scheduled_at set moves or schedules it (post.scheduled fires); scheduled_at null turns a scheduled post back into a draft.",
+      "description": "Update a post. Edit a draft, scheduled or failed post (409 not_editable otherwise). Send only what changes; tiktok merges field by field; media_urls adds to the existing media; other arrays and objects replace. scheduled_at set moves or schedules it (post.scheduled fires); scheduled_at null turns a scheduled post back into a draft.",
       "method": "PATCH",
       "path": "/posts/{id}",
       "scope": "write",
@@ -4153,7 +4163,8 @@
           "collaborators",
           "comment_auto_reply",
           "cover_offset_ms",
-          "tiktok"
+          "tiktok",
+          "media_urls"
         ]
       },
       "inputSchema": {
@@ -4402,6 +4413,15 @@
               }
             },
             "description": "TikTok settings. Ignored unless TikTok is a target."
+          },
+          "media_urls": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uri"
+            },
+            "maxItems": 10,
+            "description": "https links to image or video files (a direct file, not a share or web page). The server downloads each and attaches it after any existing media, with the same type, size and storage rules as an upload. Files shared in a chat are not links: those are added in Content Studio."
           }
         },
         "required": [
