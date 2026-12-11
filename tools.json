@@ -1120,7 +1120,7 @@
     },
     {
       "name": "get_availability",
-      "description": "Get availability. The open slots for one day, from business hours, the service duration, the buffer, the minimum notice and existing bookings. What the bot and the portal picker offer. Empty on a closed day.",
+      "description": "Get availability. The open slots for one day: the service duration and the booking rules: business hours, the minimum notice, how far ahead bookings open, the buffer, existing bookings and, when Google Calendar is connected, the owner's busy times there. What the bot and the portal picker offer. Empty on a closed day.",
       "method": "GET",
       "path": "/appointments/availability",
       "scope": "read",
@@ -1130,9 +1130,7 @@
         "path": [],
         "query": [
           "date",
-          "service_type",
-          "city",
-          "state"
+          "service_type"
         ],
         "body": []
       },
@@ -1146,14 +1144,6 @@
           "service_type": {
             "type": "string",
             "description": "A bookable service name; sets the slot length. Default 30 minutes."
-          },
-          "city": {
-            "type": "string",
-            "description": "Location-specific availability."
-          },
-          "state": {
-            "type": "string",
-            "description": "Location-specific availability."
           }
         },
         "required": [
@@ -1317,7 +1307,7 @@
     },
     {
       "name": "book_appointment",
-      "description": "Book an appointment. Books a slot the way the portal calendar does: the account's required customer fields are enforced (422 missing_fields), the time must be in the future (400 invalid_param) and free (409 slot_unavailable), the appointment is confirmed at once, synced to Google Calendar and GoHighLevel when connected, and appointment.booked fires. Business hours are not checked here: call availability first to offer open times. Attach conversation_id to link the booking to a person you are chatting with; no message is sent to them. date and time are the customer's wall-clock time in timezone (the account timezone when omitted).",
+      "description": "Book an appointment. Books a slot the way the portal calendar does: the account's required customer fields are enforced (422 missing_fields), the time must be in the future (400 invalid_param) and pass the booking rules: business hours, the minimum notice, how far ahead bookings open, the buffer, existing bookings and, when Google Calendar is connected, the owner's busy times there (409 slot_unavailable, the message says which), the appointment is confirmed at once, synced to Google Calendar and GoHighLevel when connected, and appointment.booked fires. Call availability first to offer open times. Attach conversation_id to link the booking to a person you are chatting with; no message is sent to them. date and time are the customer's wall-clock time in timezone (the account timezone when omitted).",
       "method": "POST",
       "path": "/appointments",
       "scope": "write",
@@ -1455,7 +1445,7 @@
     },
     {
       "name": "reschedule_appointment",
-      "description": "Reschedule an appointment. Moves a pending or confirmed appointment to a new date and time after checking the slot is free (its own current slot does not count as taken), updates the connected calendars, and fires appointment.rescheduled. The customer is not messaged. A booking with no conversation must also fall inside business hours. 400 invalid_param for a time in the past, 404 not_found for an unknown id, 409 slot_unavailable when the slot is taken or outside business hours, 409 not_active when the appointment is not pending or confirmed.",
+      "description": "Reschedule an appointment. Moves a pending or confirmed appointment to a new date and time after checking the new time against the booking rules: business hours, the minimum notice, how far ahead bookings open, the buffer, existing bookings and, when Google Calendar is connected, the owner's busy times there (its own current slot does not count as taken), updates the connected calendars, and fires appointment.rescheduled. The customer is not messaged. 400 invalid_param for a time in the past, 404 not_found for an unknown id, 409 slot_unavailable when the time fails a booking rule (the message says which), 409 not_active when the appointment is not pending or confirmed.",
       "method": "POST",
       "path": "/appointments/{id}/reschedule",
       "scope": "write",
@@ -4715,7 +4705,7 @@
     },
     {
       "name": "get_audience_demographics",
-      "description": "Get audience demographics. The latest stored breakdown of your followers: gender and age as percentages, top countries and cities with counts, and followers online by hour when Instagram supplies it. 404 until the first refresh. Instagram withholds all of it for accounts under roughly 100 followers, which comes back as zeros rather than an error. Includes followers online by hour, which is what \"when should I post\" is answered from.",
+      "description": "Get audience demographics. The latest stored breakdown of your followers: gender and age as percentages, top countries and cities with counts. 404 until the first refresh. Instagram withholds all of it for accounts under roughly 100 followers, which comes back as zeros rather than an error.",
       "method": "GET",
       "path": "/market-intel/audience",
       "scope": "read",
@@ -4855,7 +4845,7 @@
     },
     {
       "name": "refresh_market_intel",
-      "description": "Refresh from Meta. Pulls current numbers from Meta for your account and every tracked competitor and writes today's snapshot, exactly like the portal's Refresh button. One Meta call per account, so it takes several seconds; every other Market Intel read serves the snapshots this writes. Five minutes are enforced between refreshes (429 too_soon carries retry_after_seconds). Send {} as the body. Slow: one Meta call per tracked account. Only call it when the stored snapshot is stale.",
+      "description": "Refresh from Meta. Pulls current numbers from Meta for your account (profile, recent posts, audience) and every tracked competitor and writes today's snapshot, exactly like the portal's Refresh button. About 20 Meta calls plus one per competitor, so it takes several seconds; every other Market Intel read serves the snapshots this writes. With competitors tracked, five minutes are enforced between refreshes (429 too_soon carries retry_after_seconds). Send {} as the body. Only call it when the stored snapshot is stale.",
       "method": "POST",
       "path": "/market-intel/refresh",
       "scope": "write",

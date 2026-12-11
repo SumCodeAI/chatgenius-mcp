@@ -119,14 +119,13 @@ export const TOOLS = [
     note: 'Your account and every competitor ranked together. Start here for any "how do I compare" question.' },
   { name: 'get_follower_history', op: 'get_follower_history', kind: 'read' },
   { name: 'get_wins_and_opportunities', op: 'get_wins_and_opportunities', kind: 'read' },
-  { name: 'get_audience_demographics', op: 'get_audience_demographics', kind: 'read',
-    note: 'Includes followers online by hour, which is what "when should I post" is answered from.' },
+  { name: 'get_audience_demographics', op: 'get_audience_demographics', kind: 'read' },
   { name: 'list_post_performance', op: 'list_post_performance', kind: 'read' },
   { name: 'get_account_insights', op: 'get_account_insights', kind: 'read' },
   { name: 'add_competitor', op: 'track_a_competitor', kind: 'write', openWorld: true },
   { name: 'remove_competitor', op: 'stop_tracking_a_competitor', kind: 'write' },
   { name: 'refresh_market_intel', op: 'refresh_from_meta', kind: 'write', openWorld: true,
-    note: 'Slow: one Meta call per tracked account. Only call it when the stored snapshot is stale.' },
+    note: 'Only call it when the stored snapshot is stale.' },
 
   // Knowledge base
   { name: 'list_faqs', op: 'list_faqs', kind: 'read' },
