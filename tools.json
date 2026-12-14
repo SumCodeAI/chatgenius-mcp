@@ -1,5 +1,5 @@
 {
-  "spec_version": "1.19.0",
+  "spec_version": "1.20.0",
   "tools": [
     {
       "name": "get_account",
@@ -3764,16 +3764,8 @@
           },
           "platform": {
             "type": "string",
-            "enum": [
-              "instagram",
-              "facebook",
-              "both",
-              "tiktok",
-              "instagram_tiktok",
-              "facebook_tiktok",
-              "all"
-            ],
-            "description": "The stored platform value (a target set)."
+            "pattern": "^(both|all|instagram_tiktok|facebook_tiktok|(instagram|facebook|tiktok|threads)(,(instagram|facebook|tiktok|threads))*)$",
+            "description": "The stored platform value (a target set): a named set or a comma list of targets, e.g. instagram,threads."
           },
           "post_type": {
             "type": "string",
@@ -3879,17 +3871,9 @@
         "properties": {
           "platform": {
             "type": "string",
-            "enum": [
-              "instagram",
-              "facebook",
-              "both",
-              "tiktok",
-              "instagram_tiktok",
-              "facebook_tiktok",
-              "all"
-            ],
+            "pattern": "^(both|all|instagram_tiktok|facebook_tiktok|(instagram|facebook|tiktok|threads)(,(instagram|facebook|tiktok|threads))*)$",
             "default": "instagram",
-            "description": "A target set. both = Instagram + Facebook; all = all three."
+            "description": "Where it posts: one target (instagram, facebook, tiktok, threads), a comma list of targets (instagram,facebook,threads), or a named set: both = Instagram + Facebook, instagram_tiktok, facebook_tiktok, all = Instagram + Facebook + TikTok. Threads takes up to 500 characters including hashtags and no Stories."
           },
           "post_type": {
             "type": "string",
@@ -4166,17 +4150,9 @@
           },
           "platform": {
             "type": "string",
-            "enum": [
-              "instagram",
-              "facebook",
-              "both",
-              "tiktok",
-              "instagram_tiktok",
-              "facebook_tiktok",
-              "all"
-            ],
+            "pattern": "^(both|all|instagram_tiktok|facebook_tiktok|(instagram|facebook|tiktok|threads)(,(instagram|facebook|tiktok|threads))*)$",
             "default": "instagram",
-            "description": "A target set. both = Instagram + Facebook; all = all three."
+            "description": "Where it posts: one target (instagram, facebook, tiktok, threads), a comma list of targets (instagram,facebook,threads), or a named set: both = Instagram + Facebook, instagram_tiktok, facebook_tiktok, all = Instagram + Facebook + TikTok. Threads takes up to 500 characters including hashtags and no Stories."
           },
           "post_type": {
             "type": "string",
